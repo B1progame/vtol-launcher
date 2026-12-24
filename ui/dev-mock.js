@@ -34,6 +34,8 @@ if (!window.__TAURI__) {
           case "workshop_details": return Object.fromEntries((a.ids||[]).map((id)=>[id,{id,title:"Mock "+id,preview_url:"",description:"Adds a day/night cycle and realistic weather patterns based on historical weather data. ".repeat(12),creator:"1",subscriptions:1234,updated:1790000000,file_size:15200000,missing:false}]));
           case "update_profile": return {id:a.id,name:a.name};
           case "unsubscribe_mods": return a.ids;
+          case "check_update": return window.__update || null;
+          case "install_update": return window.__update?.version || "0.0.0";
           case "steam_version": return window.__ver || "original";
           case "set_steam_version": window.__ver = a.replace ? "replaced" : "original"; return null;
           case "steam_user_name": return "MockAuthor";

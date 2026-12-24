@@ -90,6 +90,17 @@ fn register(target: &Path, dir: &Path) -> std::io::Result<()> {
     key.set_value("NoRepair", &1u32)
 }
 
+pub fn installed_exe() -> Option<PathBuf> {
+    install_dir().ok().map(|d| d.join(EXE))
+}
+
+/// Keeps the version Windows shows for an installed launcher current after an update.
+pub fn record_version(version: &str) {
+    if let Ok(key) = RegKey::predef(HKEY_CURRENT_USER).open_subkey_with_flags(UNINSTALL_KEY, winreg::enums::KEY_SET_VALUE) {
+        let _ = key.set_value("DisplayVersion", &version);
+    }
+}
+
 #[derive(Serialize)]
 pub struct Info {
     uninstall: bool,

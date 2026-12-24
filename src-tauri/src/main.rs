@@ -9,6 +9,7 @@ mod servers;
 mod setup;
 #[cfg(windows)]
 mod steam;
+mod update;
 mod workshop;
 
 use serde::Serialize;
@@ -356,6 +357,9 @@ fn main() {
             create_profile_ids,
             update_profile,
             unsubscribe_mods,
+            update::check_update,
+            update::install_update,
+            update::restart,
             setup::setup_info,
             setup::setup_install,
             setup::setup_uninstall,

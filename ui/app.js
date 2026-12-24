@@ -943,6 +943,59 @@ $("#log-kind").addEventListener("change", loadLog);
 $("#btn-open-logs").addEventListener("click", () => call("open_folder", { kind: $("#log-kind").value === "app" ? "applogs" : "logs" }).catch((e) => toast(String(e), "fail")));
 
 // ---------- settings ----------
+// ---------- updates from GitHub releases ----------
+const update = { state: "idle", version: "", current: "" };
+const autoUpdate = () => localStorage.getItem("autoupdate") !== "0";
+function renderUpdate() {
+  const text = $("#update-text"), btn = $("#btn-update");
+  const v = update.version;
+  text.textContent = {
+    idle: "The launcher looks for a new version on GitHub when it starts.",
+    checking: "Looking for a new version...",
+    current: "You have the newest version.",
+    found: `Version ${v} is available.`,
+    working: `Downloading version ${v}...`,
+    ready: `Version ${v} is installed. It starts the next time you open the launcher.`,
+    failed: update.error,
+  }[update.state];
+  btn.textContent = update.state === "ready" ? "Restart now" : update.state === "found" ? "Install update" : "Check for updates";
+  btn.disabled = update.state === "checking" || update.state === "working";
+}
+async function installUpdate() {
+  update.state = "working"; renderUpdate();
+  try {
+    update.version = await call("install_update");
+    update.state = "ready";
+    toast(`Updated to version ${update.version}. It starts the next time you open the launcher.`);
+  } catch (e) { update.state = "failed"; update.error = String(e); }
+  renderUpdate();
+}
+async function checkUpdate(manual) {
+  if (update.state === "working" || update.state === "ready") return;
+  update.state = "checking"; renderUpdate();
+  try {
+    const found = await call("check_update");
+    if (!found) update.state = "current";
+    else {
+      update.state = "found"; update.version = found.version;
+      if (autoUpdate()) return installUpdate();
+      toast(`Version ${found.version} is available. Install it in Settings.`);
+    }
+  } catch (e) {
+    // Being offline at start is normal; only a check the user asked for reports it.
+    update.state = manual ? "failed" : "idle"; update.error = String(e);
+  }
+  renderUpdate();
+}
+$("#set-update").checked = autoUpdate();
+$("#set-update").addEventListener("change", (e) => {
+  localStorage.setItem("autoupdate", e.target.checked ? "1" : "0");
+  if (e.target.checked && update.state === "found") installUpdate();
+});
+$("#btn-update").addEventListener("click", () => (update.state === "ready" ? call("restart") : update.state === "found" ? installUpdate() : checkUpdate(true)));
+renderUpdate();
+setTimeout(() => checkUpdate(false), 2500);
+
 async function renderSteamVersion() {
   const text = $("#steam-ver-text"), btn = $("#btn-steam-ver");
   let state = "missing";
