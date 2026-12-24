@@ -1,0 +1,317 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>VTOL Launcher</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="glass.css">
+</head>
+<body>
+  <svg width="0" height="0" style="position:absolute" aria-hidden="true">
+    <defs>
+      <symbol id="i-home" viewBox="0 0 24 24"><path d="M4 11l8-6.5 8 6.5"/><path d="M6 9.8V19h12V9.8"/><path d="M10 19v-5h4v5"/></symbol>
+      <symbol id="i-users" viewBox="0 0 24 24"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 19c.4-3.2 2.6-5 5.5-5s5.1 1.8 5.5 5"/><path d="M15.5 5.6a3 3 0 0 1 0 5.8M17 14.2c1.9.5 3.2 2.2 3.5 4.8"/></symbol>
+      <symbol id="i-server" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="6" rx="1.8"/><rect x="3.5" y="13.5" width="17" height="6" rx="1.8"/><path d="M7 7.5h.01M7 16.5h.01M11 7.5h6M11 16.5h6"/></symbol>
+      <symbol id="i-mods" viewBox="0 0 24 24"><path d="M12 4l8.5 4.5L12 13 3.5 8.5z"/><path d="M3.5 12.5L12 17l8.5-4.5"/></symbol>
+      <symbol id="i-archive" viewBox="0 0 24 24"><rect x="3.5" y="4.5" width="17" height="4.5" rx="1.4"/><path d="M5 9v9a1.5 1.5 0 0 0 1.5 1.5h11A1.5 1.5 0 0 0 19 18V9M10 13h4"/></symbol>
+      <symbol id="i-logs" viewBox="0 0 24 24"><path d="M6 3.5h8l4 4v13H6z"/><path d="M14 3.5v4h4"/><path d="M9 12h6M9 15.5h6"/></symbol>
+      <symbol id="i-gear" viewBox="0 0 24 24"><circle cx="12" cy="12" r="3"/><path d="M12 3.5v2.3M12 18.2v2.3M3.5 12h2.3M18.2 12h2.3M6 6l1.6 1.6M16.4 16.4L18 18M6 18l1.6-1.6M16.4 7.6L18 6"/></symbol>
+      <symbol id="i-wrench" viewBox="0 0 24 24"><path d="M14.6 5.6a4 4 0 0 0-4.9 5L4.5 15.8a1.6 1.6 0 0 0 0 2.3l1.4 1.4a1.6 1.6 0 0 0 2.3 0l5.2-5.2a4 4 0 0 0 5-4.9l-2.6 2.6-2.4-.6-.6-2.4z"/></symbol>
+      <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3.5 7A1.5 1.5 0 0 1 5 5.5h4l2 2.5h8A1.5 1.5 0 0 1 20.5 9.5v8A1.5 1.5 0 0 1 19 19H5a1.5 1.5 0 0 1-1.5-1.5z"/></symbol>
+      <symbol id="i-refresh" viewBox="0 0 24 24"><path d="M19 8.5a7.5 7.5 0 0 0-13.2-1.8M5 15.5a7.5 7.5 0 0 0 13.2 1.8"/><path d="M19.5 3.8v4.7H15M4.5 20.2v-4.7H9"/></symbol>
+      <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="M16 16l4.5 4.5"/></symbol>
+      <symbol id="i-go" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 12.3l2.3 2.3 4.7-5"/></symbol>
+      <symbol id="i-caution" viewBox="0 0 24 24"><path d="M12 4l9 15.5H3z"/><path d="M12 10v4.4M12 17.2v.1"/></symbol>
+      <symbol id="i-nogo" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M9 9l6 6M15 9l-6 6"/></symbol>
+      <symbol id="i-play" viewBox="0 0 24 24"><path d="M7.5 5.5v13l11-6.5z"/></symbol>
+      <symbol id="i-chev" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+      <symbol id="i-chev-r" viewBox="0 0 24 24"><path d="M9 6l6 6-6 6"/></symbol>
+      <symbol id="i-plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14"/></symbol>
+      <symbol id="i-trash" viewBox="0 0 24 24"><path d="M4.5 7h15M9.5 7V4.8h5V7M6.5 7l.8 12h9.4l.8-12M10 11v5M14 11v5"/></symbol>
+      <symbol id="i-down" viewBox="0 0 24 24"><path d="M12 4v11M7.5 10.8L12 15.3l4.5-4.5M5 19.5h14"/></symbol>
+      <symbol id="i-up" viewBox="0 0 24 24"><path d="M12 15V4M7.5 8.2L12 3.7l4.5 4.5M5 19.5h14"/></symbol>
+      <symbol id="i-close" viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></symbol>
+      <symbol id="i-plane" viewBox="0 0 24 24"><path d="M12 3.5l1.6 6.2 7.4 4.3v2l-7.4-2-.4 4 2.3 1.6v1.4L12 19.8l-3.5 1.2v-1.4l2.3-1.6-.4-4-7.4 2v-2l7.4-4.3z"/></symbol>
+      <symbol id="i-shield" viewBox="0 0 24 24"><path d="M12 3l7 3v5.2c0 4.4-2.9 8-7 9.8-4.1-1.8-7-5.4-7-9.8V6z"/></symbol>
+      <symbol id="i-bolt" viewBox="0 0 24 24"><path d="M13 3L5.5 13.5H11L10 21l7.5-10.5H12z"/></symbol>
+      <symbol id="i-target" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.5"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3"/></symbol>
+      <symbol id="i-star" viewBox="0 0 24 24"><path d="M12 3.8l2.5 5.2 5.7.8-4.1 4 1 5.7-5.1-2.7-5.1 2.7 1-5.7-4.1-4 5.7-.8z"/></symbol>
+      <symbol id="i-box" viewBox="0 0 24 24"><path d="M12 3.5l8 4v9l-8 4-8-4v-9z"/><path d="M4 7.5l8 4 8-4M12 11.5v9"/></symbol>
+      <symbol id="i-ext" viewBox="0 0 24 24"><path d="M14 4.5h5.5V10M19.5 4.5L11 13M17 14v4.5a1 1 0 0 1-1 1H5.5a1 1 0 0 1-1-1V8a1 1 0 0 1 1-1H10"/></symbol>
+      <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+      <symbol id="i-rocket" viewBox="0 0 24 24"><path d="M12 3c3 2.5 4.5 6 4.5 9.5l-2 2.5h-5l-2-2.5C7.5 9 9 5.5 12 3z"/><circle cx="12" cy="10" r="1.6"/><path d="M7.5 14l-2.5 3 3-.5M16.5 14l2.5 3-3-.5M10.5 18.5h3l-1.5 3z"/></symbol>
+      <symbol id="i-flag" viewBox="0 0 24 24"><path d="M6 21V4M6 5h11l-2 4 2 4H6"/></symbol>
+      <symbol id="i-flame" viewBox="0 0 24 24"><path d="M12 3c1 3.5 5 5.5 5 10a5 5 0 0 1-10 0c0-2 1-3 2-4 .3 1.5 1 2 1.8 2 0-3-.5-5 1.2-8z"/></symbol>
+      <symbol id="i-globe" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M3.5 12h17M12 3.5c2.5 2.5 3.5 5.5 3.5 8.5s-1 6-3.5 8.5c-2.5-2.5-3.5-5.5-3.5-8.5s1-6 3.5-8.5z"/></symbol>
+      <symbol id="i-compass" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M15.5 8.5l-2 5-5 2 2-5z"/></symbol>
+      <symbol id="i-anchor" viewBox="0 0 24 24"><circle cx="12" cy="5.5" r="1.9"/><path d="M12 7.4V20M7 11h10M5 14c.5 3.5 3.5 6 7 6s6.5-2.5 7-6"/></symbol>
+      <symbol id="i-eye" viewBox="0 0 24 24"><path d="M2.5 12S6 5.5 12 5.5 21.5 12 21.5 12 18 18.5 12 18.5 2.5 12 2.5 12z"/><circle cx="12" cy="12" r="2.8"/></symbol>
+      <symbol id="i-trophy" viewBox="0 0 24 24"><path d="M8 4.5h8v5a4 4 0 0 1-8 0zM8 6H5v1.5A3 3 0 0 0 8 10.5M16 6h3v1.5a3 3 0 0 1-3 3M12 13.5V17M8.5 20h7M10 17h4"/></symbol>
+      <symbol id="i-gamepad" viewBox="0 0 24 24"><path d="M7 8h10a4 4 0 0 1 4 4v1.5a3 3 0 0 1-5.2 2L14.6 14H9.4l-1.2 1.5A3 3 0 0 1 3 13.5V12a4 4 0 0 1 4-4zM8 10.5v3M6.5 12h3M16 11.5h.01M18 13h.01"/></symbol>
+      <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.5-7.5-10A4.2 4.2 0 0 1 12 7.5 4.2 4.2 0 0 1 19.5 10c0 5.5-7.5 10-7.5 10z"/></symbol>
+      <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5h10a3.5 3.5 0 0 0 .5-7 5.5 5.5 0 0 0-10.7-1.2A4.2 4.2 0 0 0 7 18.5z"/></symbol>
+      <symbol id="i-crown" viewBox="0 0 24 24"><path d="M4 8l4 4 4-6 4 6 4-4-1.5 10h-13z"/></symbol>
+      <symbol id="i-radar" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><circle cx="12" cy="12" r="4"/><path d="M12 12l5-5"/></symbol>
+      <symbol id="i-chevd" viewBox="0 0 24 24"><path d="M6 9l6 6 6-6"/></symbol>
+      <symbol id="i-edit" viewBox="0 0 24 24"><path d="M4.5 19.5l1-4L16 5l3 3L8.5 18.5zM14 7l3 3"/></symbol>
+      <symbol id="i-back" viewBox="0 0 24 24"><path d="M14.5 6L8.5 12l6 6"/></symbol>
+      <symbol id="i-more" viewBox="0 0 24 24"><path d="M5 12h.01M12 12h.01M19 12h.01" stroke-width="3"/></symbol>
+    </defs>
+  </svg>
+
+  <div class="shell">
+    <aside class="panel sidebar-panel">
+      <div class="brand">
+        <img class="logo" src="logo.png" alt="" width="38" height="38">
+        <div><b>VTOL VR</b><span>Mod Loader</span></div>
+      </div>
+
+      <nav class="nav-host" id="navhost" aria-label="Main">
+        <div class="sidebar-selection-indicator" id="indicator"></div>
+        <button class="sidebar-item on" id="tab-dashboard"><span class="nav-icon"><svg class="ico"><use href="#i-home"/></svg></span>Dashboard<span class="badge" id="issue-badge" hidden>0</span></button>
+        <button class="sidebar-item" id="tab-profiles"><span class="nav-icon"><svg class="ico"><use href="#i-users"/></svg></span>Profiles</button>
+        <button class="sidebar-item" id="tab-servers"><span class="nav-icon"><svg class="ico"><use href="#i-server"/></svg></span>Servers</button>
+        <button class="sidebar-item" id="tab-mods"><span class="nav-icon"><svg class="ico"><use href="#i-mods"/></svg></span>Mods</button>
+        <button class="sidebar-item" id="tab-backups"><span class="nav-icon"><svg class="ico"><use href="#i-archive"/></svg></span>Backups</button>
+        <button class="sidebar-item" id="tab-logs"><span class="nav-icon"><svg class="ico"><use href="#i-logs"/></svg></span>Logs</button>
+        <button class="sidebar-item" id="tab-settings"><span class="nav-icon"><svg class="ico"><use href="#i-gear"/></svg></span>Settings</button>
+      </nav>
+
+      <div class="grow"></div>
+
+      <div class="play-wrap">
+        <div class="launch-flyout-panel" id="flyout" hidden>
+          <button class="launch-flyout-button modded" id="fly-modded">Play (Modded)</button>
+          <button class="launch-flyout-button" id="fly-vanilla">Play (Vanilla)</button>
+        </div>
+        <div class="sidebar-play-bar">
+          <button class="split-main" id="bar-play">Play</button>
+          <button class="split-arrow" id="bar-arrow" aria-label="Choose launch mode" aria-expanded="false"><svg class="ico glyph"><use href="#i-chev"/></svg></button>
+        </div>
+      </div>
+
+      <div class="rail-foot">
+        <div class="live"><span class="lamp" id="st-steam"></span><span id="st-steam-t">Steam</span></div>
+        <div class="live"><span class="lamp" id="st-game"></span><span id="st-game-t">Game</span></div>
+      </div>
+    </aside>
+
+    <main class="panel main-content-panel" id="main">
+      <!-- DASHBOARD -->
+      <section class="page on" id="page-dashboard">
+        <div class="stack">
+          <div class="toolbar-panel">
+            <span class="grow trunc strong" id="game-path">Workshop path: looking...</span>
+            <button class="btn secondary" id="btn-open-game">Open Folder</button>
+            <button class="btn primary" id="btn-rescan">Rescan</button>
+            <button class="btn secondary" data-go="settings">Settings</button>
+          </div>
+
+          <div class="kpis">
+            <div class="kpi-card"><i class="kpi-bar red"></i><span class="muted">Total Mods</span><b class="kpi-value" id="kpi-total">0</b></div>
+            <div class="kpi-card"><i class="kpi-bar green"></i><span class="muted">Enabled Mods</span><b class="kpi-value" id="kpi-on">0</b></div>
+            <div class="kpi-card"><i class="kpi-bar orange"></i><span class="muted">Warnings</span><b class="kpi-value" id="kpi-warn">0</b></div>
+            <div class="kpi-card"><i class="kpi-bar grey"></i><span class="muted">Missing Mods</span><b class="kpi-value" id="kpi-miss">0</b></div>
+          </div>
+
+          <div class="actions-row">
+            <button class="btn secondary" data-go="profiles"><svg class="ico"><use href="#i-users"/></svg>Apply Profile</button>
+            <button class="btn secondary" data-go="backups"><svg class="ico"><use href="#i-refresh"/></svg>Restore Snapshot</button>
+            <button class="btn secondary" id="btn-quick-backup"><svg class="ico"><use href="#i-archive"/></svg>Create Backup</button>
+            <button class="btn warning" id="btn-repair"><svg class="ico"><use href="#i-wrench"/></svg>Repair Setup</button>
+          </div>
+
+          <div class="dash-split">
+            <div class="card-panel launch" id="launch">
+              <h2>Launch VTOL VR</h2>
+              <div class="big-row">
+                <button class="btn big red" id="btn-modded"><svg class="ico"><use href="#i-play"/></svg><span>Play (Modded)</span></button>
+                <button class="btn big dark" id="btn-vanilla"><svg class="ico"><use href="#i-play"/></svg><span>Play (Vanilla)</span></button>
+              </div>
+              <div class="runtime">
+                <span class="muted">Headset runtime</span>
+                <div class="seg" id="vr" role="radiogroup" aria-label="Headset runtime">
+                  <button data-vr="steamvr" role="radio">SteamVR</button>
+                  <button data-vr="oculus" role="radio">Oculus</button>
+                  <button data-vr="openxr" role="radio">OpenXR</button>
+                </div>
+              </div>
+              <p class="last-launch" id="hero-sub"></p>
+              <div class="msg" id="play-msg" role="status"></div>
+              <div class="sweep" aria-hidden="true"></div>
+            </div>
+
+            <div class="card-panel health">
+              <div class="card-head"><h3>Setup check</h3><button class="icon-btn" id="btn-recheck" aria-label="Check again" title="Check again"><svg class="ico"><use href="#i-refresh"/></svg></button></div>
+              <div id="pf"></div>
+            </div>
+          </div>
+
+          <div class="card-panel">
+            <div class="card-head">
+              <div><h2>Quick Launch Profiles</h2><p class="muted">Your most recently used profiles stay here for one-click launches.</p></div>
+              <button class="btn secondary" data-go="profiles">Manage Profiles</button>
+            </div>
+            <div class="quick" id="quick"></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- PROFILES -->
+      <section class="page" id="page-profiles">
+        <div class="stack">
+          <div class="toolbar-panel head">
+            <h1 class="section-title">Profiles</h1>
+            <label class="search grow"><svg class="ico"><use href="#i-search"/></svg><input type="search" id="prof-search" placeholder="Search profiles..." autocomplete="off"></label>
+            <button class="btn secondary" id="btn-import"><svg class="ico"><use href="#i-down"/></svg>Import</button>
+            <button class="btn secondary" id="btn-export-sel"><svg class="ico"><use href="#i-up"/></svg>Export Selected</button>
+            <button class="btn secondary" id="btn-export-all">Export All</button>
+          </div>
+          <div class="toolbar-panel">
+            <button class="btn primary" id="btn-add-profile"><svg class="ico"><use href="#i-plus"/></svg>Add Profile</button>
+            <span class="muted grow" id="prof-count"></span>
+            <button class="btn danger" id="btn-del-profiles"><svg class="ico"><use href="#i-trash"/></svg>Delete Selected</button>
+          </div>
+          <div class="rows" id="profiles"></div>
+        </div>
+      </section>
+
+      <!-- PROFILE DETAILS -->
+      <section class="page" id="page-profile">
+        <div class="stack">
+          <div class="toolbar-panel head" id="pd-head"></div>
+          <div class="toolbar-panel pd-edit" id="pd-edit"></div>
+          <div class="card-panel">
+            <div class="pd-modhead"><h2>Mods In Profile</h2><label class="check-inline"><input type="checkbox" id="pd-deps"><span>Show Auto Dependencies</span></label></div>
+            <label class="search"><svg class="ico"><use href="#i-search"/></svg><input type="search" id="pd-search" placeholder="Search mods in this profile..." autocomplete="off"></label>
+            <div class="mod-grid" id="pd-mods" style="margin-top:12px"></div>
+          </div>
+          <p class="muted" id="pd-under"></p>
+        </div>
+      </section>
+
+      <!-- SERVERS -->
+      <section class="page" id="page-servers">
+        <div class="stack">
+          <div class="toolbar-panel head">
+            <h1 class="section-title">Servers</h1>
+            <label class="search grow"><svg class="ico"><use href="#i-search"/></svg><input type="search" id="srv-search" placeholder="Search servers, creators, or scenarios..." autocomplete="off"></label>
+            <button class="btn secondary" id="btn-srv-refresh">Refresh</button>
+          </div>
+          <div class="toolbar-panel">
+            <label class="check-inline"><input type="checkbox" id="srv-pass"><span>Include Passworded</span></label>
+            <label class="check-inline"><input type="checkbox" id="srv-modded"><span>Show Modded Only</span></label>
+            <span class="muted grow trunc" id="srv-status">Open this page to load servers</span>
+            <b id="srv-count">0 shown / 0 total</b>
+          </div>
+          <div class="srv-grid" id="servers"></div>
+        </div>
+      </section>
+
+      <!-- MODS -->
+      <section class="page" id="page-mods">
+        <div class="page-grid" id="mods-grid">
+          <div class="stack">
+            <div class="toolbar-panel head">
+              <h1 class="section-title">Mods</h1>
+              <span class="pill" id="pill-total">Total: 0</span><span class="pill" id="pill-on">Enabled: 0</span>
+              <label class="search grow"><svg class="ico"><use href="#i-search"/></svg><input type="search" id="mod-search" placeholder="Search mods..." autocomplete="off"></label>
+              <div class="menu-wrap"><button class="btn secondary" id="btn-filter"><span id="filter-label">All Mods</span><svg class="ico"><use href="#i-chevd"/></svg></button><div class="menu" id="filter-menu"></div></div>
+              <button class="btn primary" id="btn-add-mods"><svg class="ico"><use href="#i-ext"/></svg>Add Mods</button>
+              <div class="menu-wrap"><button class="icon-btn" id="btn-more" aria-label="More actions" title="More actions"><svg class="ico"><use href="#i-more"/></svg></button><div class="menu right" id="more-menu"></div></div>
+              <button class="icon-btn" id="btn-toggle-details" aria-label="Show or hide details" title="Show or hide details"><svg class="ico"><use href="#i-chev-r"/></svg></button>
+            </div>
+            <div class="card-panel miss" id="missing-bar" hidden><div><b id="miss-title"></b><p class="muted" id="miss-sub"></p></div><button class="btn warning" id="btn-miss-next">Open Next Missing</button></div>
+            <div class="mod-grid" id="mods"></div>
+          </div>
+          <aside class="details-panel" id="mod-details">
+            <div class="details-inner" id="md-body"></div>
+          </aside>
+        </div>
+      </section>
+
+      <!-- BACKUPS -->
+      <section class="page" id="page-backups">
+        <div class="stack">
+          <div class="toolbar-panel head">
+            <h1 class="section-title">Backups / Snapshots</h1>
+            <span class="grow"></span>
+            <button class="btn secondary" id="btn-bk-refresh">Refresh</button>
+            <button class="btn secondary" id="btn-bk-create"><svg class="ico"><use href="#i-plus"/></svg>Create Backup</button>
+            <button class="btn danger" id="btn-bk-delete">Delete Selected</button>
+            <button class="btn warning" id="btn-bk-restore">Restore Selected</button>
+          </div>
+          <div class="rows" id="backups"></div>
+          <p class="muted foot-note" id="bk-status"></p>
+        </div>
+      </section>
+
+      <!-- LOGS -->
+      <section class="page" id="page-logs">
+        <div class="stack">
+          <div class="toolbar-panel head">
+            <h1 class="section-title">Logs</h1>
+            <span class="grow"></span>
+            <select id="log-kind" aria-label="Log source">
+              <option value="app">Launcher log</option>
+              <option value="game">Mod Loader game log</option>
+              <option value="player">Unity Player.log</option>
+            </select>
+            <button class="btn secondary" id="btn-open-logs">Open Log Folder</button>
+            <button class="btn secondary" id="btn-log-refresh">Refresh Logs</button>
+            <button class="btn danger" id="btn-log-delete">Delete Old Logs</button>
+          </div>
+          <div class="toolbar-panel">
+            <button class="chip info on" data-lvl="info" aria-pressed="true"><svg class="ico"><use href="#i-check"/></svg>INFO</button>
+            <button class="chip warn on" data-lvl="warn" aria-pressed="true"><svg class="ico"><use href="#i-check"/></svg>WARN</button>
+            <button class="chip err on" data-lvl="err" aria-pressed="true"><svg class="ico"><use href="#i-check"/></svg>ERROR</button>
+            <span class="muted grow right" id="log-count"></span>
+          </div>
+          <div class="log-terminal" id="log" tabindex="0"></div>
+        </div>
+      </section>
+
+      <!-- SETTINGS -->
+      <section class="page" id="page-settings">
+        <div class="stack">
+          <div class="toolbar-panel head">
+            <div><h1 class="section-title">Settings</h1><p class="muted">Control how VTOL VR starts and what the launcher does after you remove a mod.</p></div>
+          </div>
+          <div class="two-col">
+            <div class="card-panel">
+              <h2>Overview</h2>
+              <p class="muted">Everything the launcher found on this PC.</p>
+              <div class="set-tiles" id="set-paths"></div>
+            </div>
+            <div class="card-panel">
+              <h2>General</h2>
+              <p class="muted">Small preferences that affect everyday workflow.</p>
+              <div class="set-tiles">
+                <div class="toolbar-panel col"><label class="check-inline strong"><input type="checkbox" id="set-steam-after"><span>Open Steam page after delete</span></label><p class="muted">After a mod is removed, its Steam Workshop page can open for follow-up management.</p></div>
+                <div class="toolbar-panel col"><label class="check-inline strong"><input type="checkbox" id="set-confirm" checked><span>Confirm before deleting</span></label><p class="muted">Ask before removing profiles, backups or local mods.</p></div>
+                <div class="toolbar-panel col"><label class="check-inline strong"><input type="checkbox" id="set-motion"><span>Reduce motion</span></label><p class="muted">Turns off sliding, fading and count-up animations.</p></div>
+                <div class="toolbar-panel col"><b>Steam version</b><p class="muted" id="steam-ver-text">Checking...</p><button class="btn secondary" id="btn-steam-ver" style="justify-self:start" hidden></button></div>
+                <div class="toolbar-panel col"><b>Unused Workshop mods</b><p class="muted">Find up to 20 mods older than 21 days that are not in any saved profile. The launcher cannot know whether you played a mod, so review the list before removing anything.</p><button class="btn secondary" id="btn-unused" style="justify-self:start">Analyze unused mods</button></div>
+                <div class="toolbar-panel col"><b>VR Runtime</b><p class="muted">Choose the launch target used when starting VTOL VR.</p>
+                  <div class="radios" id="set-vr">
+                    <label><input type="radio" name="vr" value="steamvr"><span>SteamVR (default)</span></label>
+                    <label><input type="radio" name="vr" value="oculus"><span>Oculus</span></label>
+                    <label><input type="radio" name="vr" value="openxr"><span>OpenXR</span></label>
+                  </div></div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <div class="modal-root" id="modal-root"></div>
+  <div class="toasts" id="toasts" aria-live="polite"></div>
+
+  <script src="dev-mock.js"></script>
+  <script src="app.js"></script>
+  <script src="glass.js"></script>
+</body>
+</html>

@@ -1,0 +1,10 @@
+target/
+src-tauri/gen/
+dist/
+dist-csharp/
+versions/
+ui-variants/
+_fork-backup/
+.impeccable/
+*.log
+PRODUCT.md
