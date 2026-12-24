@@ -6,6 +6,7 @@ mod launch;
 mod mods;
 mod replace;
 mod servers;
+mod setup;
 #[cfg(windows)]
 mod steam;
 mod workshop;
@@ -14,7 +15,7 @@ use serde::Serialize;
 use std::process::Command;
 use std::time::Duration;
 use sysinfo::System;
-use tauri::{AppHandle, Emitter, Manager};
+use tauri::{AppHandle, Emitter};
 
 #[derive(Serialize, Clone)]
 struct GameState {
@@ -315,11 +316,26 @@ fn main() {
         std::process::exit(if switch_steam_version(on).is_ok() { 0 } else { 1 });
     }
 
+    let setup_mode = std::env::current_exe().ok().and_then(|exe| setup::mode(&args, &exe));
+
     tauri::Builder::default()
-        .setup(|app| {
+        .setup(move |app| {
+            if setup_mode.is_some() {
+                tauri::WebviewWindowBuilder::new(app, "setup", tauri::WebviewUrl::App("setup.html".into()))
+                    .title("VTOL Launcher Setup")
+                    .inner_size(760.0, 500.0)
+                    .resizable(false)
+                    .maximizable(false)
+                    .decorations(false)
+                    .shadow(true)
+                    .center()
+                    .build()?;
+                return Ok(());
+            }
             data::log("INFO", "Launcher started");
+            let window = tauri::WebviewWindowBuilder::from_config(app.handle(), &app.config().app.windows[0])?.build()?;
             #[cfg(windows)]
-            if let Some(Ok(hwnd)) = app.get_webview_window("main").map(|w| w.hwnd()) {
+            if let Ok(hwnd) = window.hwnd() {
                 tint_title_bar(hwnd.0 as isize);
             }
             let handle = app.handle().clone();
@@ -340,6 +356,11 @@ fn main() {
             create_profile_ids,
             update_profile,
             unsubscribe_mods,
+            setup::setup_info,
+            setup::setup_install,
+            setup::setup_uninstall,
+            setup::setup_launch,
+            setup::setup_close,
             steam_version,
             set_steam_version,
             delete_logs,

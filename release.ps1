@@ -16,10 +16,7 @@ try {
     subst $drive /d
 }
 
-$makensis = (Get-Command makensis -ErrorAction SilentlyContinue).Source
-if (-not $makensis) { $makensis = Get-ChildItem "$env:LOCALAPPDATA\tauri\NSIS*\makensis.exe", "${env:ProgramFiles(x86)}\NSIS\makensis.exe" -ErrorAction SilentlyContinue | Select-Object -First 1 -ExpandProperty FullName }
-if (-not $makensis) { throw "makensis was not found. Install NSIS." }
+# The setup file is the program itself; its name makes it open the setup window.
 New-Item -ItemType Directory -Force "$root\dist" | Out-Null
-& $makensis /V2 "$root\installer\setup.nsi"
-if ($LASTEXITCODE) { throw "Setup build failed" }
+Copy-Item "$root\src-tauri\target\release\vtol-launcher.exe" "$root\dist\VTOL-Launcher-Setup.exe" -Force
 "Built $root\dist\VTOL-Launcher-Setup.exe"

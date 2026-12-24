@@ -49,7 +49,7 @@ pub fn status(manager: &Path) -> Status {
 
 /// Moves the current file out of the way first: Windows allows renaming a running program, not
 /// overwriting it.
-fn put(source: &Path, target: &Path) -> io::Result<()> {
+pub(crate) fn put(source: &Path, target: &Path) -> io::Result<()> {
     let aside = target.with_file_name(ASIDE);
     let _ = fs::remove_file(&aside);
     if target.exists() {

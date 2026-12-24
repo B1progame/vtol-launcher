@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>VTOL Launcher Setup</title>
+<link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="glass.css">
+<link rel="stylesheet" href="setup.css">
+</head>
+<body class="setup">
+<header class="bar" data-tauri-drag-region>
+  <img src="logo.png" alt="" width="22" height="22">
+  <span data-tauri-drag-region>VTOL Launcher Setup</span>
+  <button id="x" title="Close" aria-label="Close"><svg viewBox="0 0 16 16" width="14" height="14"><path d="M3 3l10 10M13 3L3 13" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button>
+</header>
+<main class="sheet">
+  <section id="choose" hidden>
+    <h1>Install VTOL Launcher</h1>
+    <p class="lead">How should it run? You can change this later in Settings.</p>
+    <div class="choices" role="radiogroup" aria-label="How should it run">
+      <label class="choice"><input type="radio" name="mode" value="separate"><b>Install separately</b><span>Start it from the Start menu. Play in Steam still opens the original Mod Manager.</span></label>
+      <label class="choice"><input type="radio" name="mode" value="replace"><b>Replace the Steam version</b><span>Play on VTOL VR Mod Loader in Steam opens this launcher. The original is kept.</span></label>
+    </div>
+    <div class="foot">
+      <label class="check-inline"><input type="checkbox" id="desktop" checked><span>Desktop shortcut</span></label>
+      <button class="btn primary big-go" id="go">Install</button>
+    </div>
+  </section>
+  <section id="remove" hidden>
+    <h1>Remove VTOL Launcher</h1>
+    <p class="lead">Steam's original Mod Manager comes back if it was replaced. Your profiles and backups stay on this PC.</p>
+    <div class="foot"><button class="btn secondary" id="keep">Keep it</button><button class="btn primary big-go" id="drop">Uninstall</button></div>
+  </section>
+  <section id="work" class="center" hidden><div class="spinner"></div><h1 id="work-title">Installing</h1></section>
+  <section id="done" class="center" hidden>
+    <svg class="tick" viewBox="0 0 48 48" width="56" height="56"><circle cx="24" cy="24" r="22" fill="none" stroke="currentColor" stroke-width="2.5"/><path d="M14 25l7 7 14-15" fill="none" stroke="currentColor" stroke-width="3.5" stroke-linecap="round" stroke-linejoin="round"/></svg>
+    <h1 id="done-title"></h1>
+    <p class="lead" id="done-text"></p>
+    <div class="foot mid"><button class="btn secondary" id="close">Close</button><button class="btn primary big-go" id="start" hidden>Start VTOL Launcher</button></div>
+  </section>
+  <p id="error" role="alert" hidden></p>
+</main>
+<p class="ver" id="ver"></p>
+<script src="setup.js"></script>
+</body>
+</html>
