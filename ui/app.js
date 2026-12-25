@@ -235,7 +235,11 @@ listen("game-state", (ev) => {
   ui.steam = ev.payload.steam;
   ui.game = ev.payload.game;
   if (ui.game && !was) { ui.launchingUntil = 0; setMsg("VTOL VR is running.", "ok"); }
-  else if (!ui.game && was) setMsg("VTOL VR closed. If that was unexpected, open the Logs page.");
+  else if (!ui.game && was) {
+    setMsg("VTOL VR closed. If that was unexpected, open the Logs page.");
+    // An update that waited for the end of the flight goes in now.
+    if (update.state === "found" && autoUpdate()) installUpdate();
+  }
   renderPlay();
 });
 setInterval(() => {
@@ -946,6 +950,15 @@ $("#btn-open-logs").addEventListener("click", () => call("open_folder", { kind: 
 // ---------- updates from GitHub releases ----------
 const update = { state: "idle", version: "", current: "" };
 const autoUpdate = () => localStorage.getItem("autoupdate") !== "0";
+const UPDATE_EVERY = 5 * 60 * 1000;
+const flying = () => ui.game || Date.now() < ui.launchingUntil;
+let announced = "";
+/* One notice per version, so a check every five minutes does not nag. */
+function announce(version) {
+  if (announced === version) return;
+  announced = version;
+  toast(flying() ? `Version ${version} is available. It will not download while you play.` : `Version ${version} is available. Install it in Settings.`);
+}
 function renderUpdate() {
   const text = $("#update-text"), btn = $("#btn-update");
   const v = update.version;
@@ -971,30 +984,32 @@ async function installUpdate() {
   renderUpdate();
 }
 async function checkUpdate(manual) {
-  if (update.state === "working" || update.state === "ready") return;
+  if (["checking", "working", "ready"].includes(update.state)) return;
+  const before = update.state;
   update.state = "checking"; renderUpdate();
   try {
     const found = await call("check_update");
     if (!found) update.state = "current";
     else {
       update.state = "found"; update.version = found.version;
-      if (autoUpdate()) return installUpdate();
-      toast(`Version ${found.version} is available. Install it in Settings.`);
+      if (autoUpdate() && !flying()) return installUpdate();
+      announce(found.version);
     }
   } catch (e) {
-    // Being offline at start is normal; only a check the user asked for reports it.
-    update.state = manual ? "failed" : "idle"; update.error = String(e);
+    // Being offline is normal; only a check the user asked for reports it.
+    update.state = manual ? "failed" : before; update.error = String(e);
   }
   renderUpdate();
 }
 $("#set-update").checked = autoUpdate();
 $("#set-update").addEventListener("change", (e) => {
   localStorage.setItem("autoupdate", e.target.checked ? "1" : "0");
-  if (e.target.checked && update.state === "found") installUpdate();
+  if (e.target.checked && update.state === "found" && !flying()) installUpdate();
 });
 $("#btn-update").addEventListener("click", () => (update.state === "ready" ? call("restart") : update.state === "found" ? installUpdate() : checkUpdate(true)));
 renderUpdate();
 setTimeout(() => checkUpdate(false), 2500);
+setInterval(() => checkUpdate(false), UPDATE_EVERY);
 
 async function renderSteamVersion() {
   const text = $("#steam-ver-text"), btn = $("#btn-steam-ver");

@@ -39,7 +39,7 @@
 | **Mod packs** | Save sets of mods, export them and apply one before flying. |
 | **Unsubscribe** | Remove one mod or a whole pack from your Steam subscriptions. Mods shared with other packs can be kept. |
 | **Server browser** | Public lobbies with scenario, players and required mods. |
-| **Automatic updates** | Downloads new releases, checks their SHA-256 and installs them. Can be turned off. |
+| **Automatic updates** | Looks for a new release at start and every 5 minutes, checks its SHA-256 and installs it. While you play it only tells you. Can be turned off. |
 | **Backups and logs** | Restore an earlier selection and read what went wrong. |
 
 ## Screenshots
@@ -72,7 +72,7 @@ A Steam update or file check restores the original file. Switch it on again in S
 No. It asks Steam directly. While it loads, Steam shows VTOL VR as running for a second or two.
 
 **What does it send over the network?**
-It asks Steam about Workshop items and servers, and asks GitHub at start whether there is a new version. Turn the updates off in Settings if you prefer to update by hand.
+It asks Steam about Workshop items and servers, and asks GitHub at start and every 5 minutes whether there is a new version. Turn the updates off in Settings if you prefer to update by hand.
 
 **What does it need?**
 Windows 10 or 11 with the WebView2 runtime (part of Windows 11), Steam, VTOL VR and VTOL VR Mod Loader.
